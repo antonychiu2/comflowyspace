@@ -1,0 +1,6 @@
+packages:
+  - "apps/electron-backend"
+  - "apps/electron-frontend"
+  - "apps/node"
+  - "apps/operation"
+  - "packages/*"

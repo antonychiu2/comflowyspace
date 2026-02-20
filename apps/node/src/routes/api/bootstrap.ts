@@ -219,7 +219,10 @@ export async function ApiSetupConfig(req: Request, res: Response) {
 
         const stableDiffusionPath = (data.stableDiffusionDir || "").trim()
         if (stableDiffusionPath !== "") {
-            if (!fsExtra.existsSync(path.resolve(stableDiffusionPath, "webui.py"))) {
+            const safeInput = path.resolve(path.sep,
+                path.normalize(String(stableDiffusionPath || '').replace("\0", "").replace(/^(\.\.(\/|\\$))+/, ""))
+            ).slice(1);
+            if (!fsExtra.existsSync(path.resolve(safeInput, "webui.py"))) {
                 throw new Error("Doesn't find webui.py in stable diffusion path, please check if it's a valid diffusion path");
             }
 

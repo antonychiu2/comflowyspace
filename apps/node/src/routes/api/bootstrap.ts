@@ -213,7 +213,7 @@ export async function ApiSetupConfig(req: Request, res: Response) {
 
         // user select pre installed comfyUI but it's not installed
         if (comfyUIPath !== DEFAULT_COMFYUI_PATH && installedComfyUI && !isComfyUIInstalled) {
-            logger.info("isComfy isntall", isComfyUIInstalled, comfyUIPath, DEFAULT_COMFYUI_PATH);
+            logger.info("isComfy isntall", isComfyUIInstalled, String(comfyUIPath).replace(/\n|\r/g, ""), DEFAULT_COMFYUI_PATH);
             throw new Error("Your custom ComfyUI path is not valid, check if  it's a git repo clone from ComfyUI https://github.com/comfyanonymous/ComfyUI");
         }
 

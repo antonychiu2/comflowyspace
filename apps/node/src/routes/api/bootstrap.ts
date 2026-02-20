@@ -203,7 +203,10 @@ export async function ApiSetupConfig(req: Request, res: Response) {
 
         // User select custom install comfyUI folder, comfyUI path will add the folder path
         if (!installedComfyUI && comfyUIPath !== DEFAULT_COMFYUI_PATH) {
-            comfyUIPath = path.resolve(comfyUIPath, "ComfyUI");
+            const safeInput = path.resolve(path.sep,
+                path.normalize(String(comfyUIPath || '').replace("\0", "").replace(/^(\.\.(\/|\\$))+/, ""))
+            ).slice(1);
+            comfyUIPath = path.resolve(safeInput, "ComfyUI");
         }
 
         let isComfyUIInstalled = await checkIfInstalledComfyUI(comfyUIPath);

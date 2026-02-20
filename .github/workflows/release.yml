@@ -7,6 +7,8 @@ on:
 
 jobs:
   release:
+    permissions: 
+      contents: read # Needed to checkout repository code
     runs-on: ubuntu-latest
 
     steps:

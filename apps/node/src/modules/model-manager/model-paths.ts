@@ -118,7 +118,7 @@ export function getModelDir(type: ModelType, save_path: string = "default"): str
   const { BASE_PATH, MODELS_DIR, FOLDER_NAMES_AND_PATHS } = getFolderNamesAndPaths();
   if (save_path !== 'default') {
     if (save_path.includes('..') || save_path.startsWith('/')) {
-      console.warn(`[WARN] '${save_path}' is not allowed path. So it will be saved into 'models/etc'.`);
+      console.warn(`[WARN] '${String(save_path).replace(/\n|\r/g, '')}' is not allowed path. So it will be saved into 'models/etc'.`);
       return 'etc';
     } else {
       if (save_path.startsWith('custom_nodes')) {

@@ -12,7 +12,8 @@ export function getExtensionPath(item: Extension): string | undefined {
     }
 
     const dirName = path.parse(url).name.replace('.git', '');
-    const dirPath = path.join(custom_nodes_path, dirName);
+    const safeInput = path.basename(String(dirName || '').replace('\0', '').replace(/^(\.\.(\/|\\$))+/, ''));
+    const dirPath = path.join(custom_nodes_path, safeInput);
     return dirPath;
   }
 

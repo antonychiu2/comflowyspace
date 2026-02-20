@@ -100,7 +100,7 @@ export async function downloadUrl(dispatch: TaskEventDispatcher, url: string, ta
       })
     } else {
       const msg = `Error downloading from ${url}: ${error.message}, ${error.stack}`
-      logger.error(msg);
+      logger.error(String(msg).replace(/\n|\r/g, ''));
       throw new Error(msg);
     }
   }

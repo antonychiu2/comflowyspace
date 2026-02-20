@@ -42,7 +42,7 @@ export async function runCommand(
     });
 
     subProcess.stderr?.on('data', (chunk) => {
-        logger.error(`run command "${command}" error: ${chunk.toString()}`);
+        logger.error(`run command "${String(command).replace(/\n|\r/g, "")}" error: ${chunk.toString()}`);
         dispatcher && dispatcher({
             message: chunk.toString()
         })

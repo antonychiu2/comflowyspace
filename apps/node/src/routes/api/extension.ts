@@ -108,7 +108,7 @@ export async function ApiRouteGetFrontendExtensions(req: Request, res: Response)
 export async function ApiRouteDisableExtensions(req: Request, res: Response) {
     try {
         const extensions = req.body.extensions as Extension[];
-        logger.info("extensions", extensions);
+        logger.info("extensions", String(extensions).replace(/\n|\r/g, ""));
         await comfyExtensionManager.disableExtensions(extensions);
         await comfyuiService.restartComfyUI();
         res.send({

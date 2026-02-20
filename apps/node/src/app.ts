@@ -1,3 +1,4 @@
+import rateLimit from 'express-rate-limit';
 import express, { Request, Response, response } from 'express';
 import cors from 'cors';
 import { ApiRouteGetModels, ApiRouteInstallModel } from './routes/api/models';
@@ -66,7 +67,7 @@ export async function startAppServer(params: {
 
   app.post('/api/install_model', ApiRouteInstallModel)
   app.post('/api/add_task', ApiRouteAddTask);
-  app.post('/api/setup_config', ApiSetupConfig);
+  app.post('/api/setup_config', rateLimit({ limit: 60 }), ApiSetupConfig);
   app.get('/api/all_configs', ApiGetAllConfig);
   app.post('/api/update_sdwebui', ApiUpdateStableDiffusionConfig);
   app.post('/api/update_run_config', ApiSetRunConfig);

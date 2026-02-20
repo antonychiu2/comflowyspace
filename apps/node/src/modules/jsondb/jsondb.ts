@@ -51,7 +51,8 @@ export class JSONDB<DocType extends JSONDocMeta> {
   }
 
   static exist = async (name: string): Promise<boolean> => {
-    const dbPath = path.join(JSONDB.DB_PATH, name);
+    const safeInput = path.basename(String(name || '').replace("\0", "").replace(/^(\.\.(\/|\\$))+/, ""));
+    const dbPath = path.join(JSONDB.DB_PATH, safeInput);
     return await fsExtra.pathExists(dbPath);
   }
 

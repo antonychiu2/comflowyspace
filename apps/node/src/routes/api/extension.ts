@@ -1,3 +1,4 @@
+import * as path from 'node:path';
 import { Request, Response } from 'express';
 import { PartialTaskEvent, TaskEvent, TaskEventDispatcher, TaskProps, taskQueue } from '../../modules/task-queue/task-queue';
 import { installExtension } from '../../modules/comfy-extension-manager/install-extension';
@@ -17,9 +18,10 @@ export async function ApiRouteInstallExtension(req: Request, res: Response) {
     try {
         const {data} = req.body;
         const taskParams = data as TaskProps; 
+        const safeInput = path.basename(String(taskParams.name || '').replace("\0", "").replace(/^(\.\.(\/|\\$))+/, ""));
         const task: TaskProps = {
             taskId: taskParams.taskId,
-            name: taskParams.name,
+            name: safeInput,
             params: taskParams.params,
             executor: async (dispatcher: TaskEventDispatcher) => {
                 const newDispatcher = (event: PartialTaskEvent) => {
@@ -106,7 +108,7 @@ export async function ApiRouteGetFrontendExtensions(req: Request, res: Response)
 export async function ApiRouteDisableExtensions(req: Request, res: Response) {
     try {
         const extensions = req.body.extensions as Extension[];
-        logger.info("extensions", extensions);
+        logger.info("extensions", String(extensions).replace(/\n|\r/g, ""));
         await comfyExtensionManager.disableExtensions(extensions);
         await comfyuiService.restartComfyUI();
         res.send({

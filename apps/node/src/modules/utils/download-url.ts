@@ -100,7 +100,7 @@ export async function downloadUrl(dispatch: TaskEventDispatcher, url: string, ta
       })
     } else {
       const msg = `Error downloading from ${url}: ${error.message}, ${error.stack}`
-      logger.error(msg);
+      logger.error(String(msg).replace(/\n|\r/g, ''));
       throw new Error(msg);
     }
   }
@@ -109,7 +109,8 @@ export async function downloadUrl(dispatch: TaskEventDispatcher, url: string, ta
 export async function downloadUrlPro(dispatch: TaskEventDispatcher, url: string, targetPath: string, sha?: string): Promise<void> {
   const { systemProxy } = await getSystemProxy();
   const filename: string = path.basename(url);
-  const tmpFilePath: string = targetPath + ".tmp";
+  const safeInput = path.basename(String(targetPath || '').replace('\0', '').replace(/^(\.\.(\/|\\$))+/, ''));
+  const tmpFilePath: string = safeInput + ".tmp";
 
   try {
 

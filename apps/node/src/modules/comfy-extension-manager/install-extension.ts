@@ -181,7 +181,7 @@ async function copyInstall(dispatcher: TaskEventDispatcher, files: string[], jsP
 
 
 async function gitCloneInstall(dispatcher: TaskEventDispatcher, files: string[]): Promise<boolean> {
-    logger.info(`git clone: ${files}`);
+    logger.info(`git clone: ${String(files).replace(/\n|\r/g, ``)}`);
     const isGitInstall = await checkIfInstalled("git --version");
     if (!isGitInstall) {
         throw new Error(`Git is not installed, please install it.`)

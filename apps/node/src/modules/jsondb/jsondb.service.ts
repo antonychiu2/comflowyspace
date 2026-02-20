@@ -66,7 +66,7 @@ export function serve(app: Express, server: http.Server, wss: WebSocketServer) {
     try {
       const { name } = req.params;
       const ids = req.query.ids ? (req.query.ids as string).split(",") : undefined;
-      console.log("ids", ids, req.query);
+      console.log("ids", String(ids).replace(/\n|\r/g, ''), req.query);
       if (!await JSONDB.exist(name)) {
         res.status(404).send('Collection not found');
         return;

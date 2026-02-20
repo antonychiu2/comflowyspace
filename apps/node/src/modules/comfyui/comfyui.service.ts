@@ -160,7 +160,7 @@ class ComfyuiService {
    * @param command 
    */
   write(command: string) {
-    console.log("write command", command);
+    console.log("write command", String(command).replace(/\n|\r/g, ""));
     this.pty?.write(command);
   }
 

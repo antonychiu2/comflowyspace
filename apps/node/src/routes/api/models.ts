@@ -1,3 +1,4 @@
+import * as path from 'node:path';
 import { modelManager } from '../../modules/model-manager/model-manager';
 import { uuid } from '@comflowy/common';
 import { Request, Response } from 'express';
@@ -44,9 +45,10 @@ export async function ApiRouteInstallModel(req: Request, res: Response) {
     try {
         const {data} = req.body;
         const model = data as MarketModel;
+        const safeInput = path.basename(String(model.name || '').replace('\0', '').replace(/^(\.\.(\/|\\$))+/, ''));
         const task: TaskProps = {
             taskId: uuid(),
-            name: `download-model-${model.name}`,
+            name: `download-model-${safeInput}`,
             params: model,
             executor: async (dispatcher) => {
                return await installModel(dispatcher, model);

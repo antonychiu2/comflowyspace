@@ -69,7 +69,7 @@ export async function startAppServer(params: {
   app.post('/api/add_task', ApiRouteAddTask);
   app.post('/api/setup_config', rateLimit({ limit: 60 }), ApiSetupConfig);
   app.get('/api/all_configs', ApiGetAllConfig);
-  app.post('/api/update_sdwebui', ApiUpdateStableDiffusionConfig);
+  app.post('/api/update_sdwebui', rateLimit({ limit: 60 }), ApiUpdateStableDiffusionConfig);
   app.post('/api/update_run_config', ApiSetRunConfig);
   app.post('/api/bootstrap', ApiBootstrap);
   app.post('/api/restart_comfy', ApiRestartComfyUI);
